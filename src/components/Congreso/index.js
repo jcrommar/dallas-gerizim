@@ -10,7 +10,7 @@ import {
     Page, TopBar, Logo, BackLink, Hero, HeroInner, Eyebrow, HeroTitle, HeroLema, HeroMeta,
     HeroActions, BtnPrimary, BtnGhost, SubNav, SubNavInner, SubNavLink, Section, Inner,
     SectionHead, Kicker, H2, Lead, Grid, Card, CardTitle, CardText, CardMeta, CardLinks,
-    TextLink, Soon, Speakers, Speaker, SpeakerPhoto, SpeakerRole, SpeakerName, DayCols,
+    TextLink, Soon, Speakers, Speaker, SpeakerPhoto, SpeakerInitials, SpeakerRole, SpeakerName, DayCols,
     Day, DayName, DayDate, Session, FlyerImg, DetailsRow, Category, CategoryTitle, Pill, IconBadge,
     TipGrid, Tip, Callout, ContactBand,
 } from './CongresoElements';
@@ -94,15 +94,21 @@ const Congreso = () => {
                                 <Speakers>
                                     {predicadores.map((p) => (
                                         <Speaker key={p.nombre}>
-                                            {p.foto && <SpeakerPhoto src={p.foto} alt={`${p.titulo} ${p.nombre}`} />}
+                                            {p.foto
+                                                ? <SpeakerPhoto src={p.foto} alt={`${p.titulo} ${p.nombre}`} />
+                                                : <SpeakerInitials aria-hidden="true">{p.nombre.split(' ').map((w) => w[0]).slice(0, 2).join('')}</SpeakerInitials>}
                                             <SpeakerRole>{p.titulo}</SpeakerRole>
                                             <SpeakerName>{p.nombre}</SpeakerName>
                                         </Speaker>
                                     ))}
                                 </Speakers>
-                            ) : (
+                            ) : null}
+                            {predicadores.length && congreso.masPorAnunciar ? (
+                                <Soon>Más predicadores por anunciar.</Soon>
+                            ) : null}
+                            {!predicadores.length ? (
                                 <Soon>Muy pronto anunciaremos a los predicadores invitados.</Soon>
-                            )}
+                            ) : null}
                         </div>
                         {flyer && <FlyerImg src={flyer} alt={`Flyer del ${titulo}`} />}
                     </DetailsRow>

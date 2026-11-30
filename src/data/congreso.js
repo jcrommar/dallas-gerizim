@@ -49,7 +49,13 @@ export const congreso = {
     flyer: '',
 
     // Predicadores. Ej: { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '/images/raul.jpg' }
-    predicadores: [],
+    predicadores: [
+        { titulo: 'Apóstol', nombre: 'Sergio Enríquez', foto: '' },
+        { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '' },
+    ],
+
+    // true = muestra "Más predicadores por anunciar" debajo de la lista
+    masPorAnunciar: true,
 
     // Registro o inscripción (opcional). Ej: { texto: 'Regístrate', enlace: 'https://...' }
     registro: null,
