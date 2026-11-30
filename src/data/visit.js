@@ -7,7 +7,7 @@
 
 export const visita = {
     titulo: 'Planea tu visita',
-    intro: '¿Es tu primera vez? Nos encantaría conocerte. Esto es lo que puedes esperar cuando nos visites.',
+    intro: '¿Es tu primera vez? Esto es lo que puedes esperar cuando nos visites.',
     tarjetas: [
         {
             icono: 'reloj',
@@ -23,7 +23,6 @@ export const visita = {
             titulo: 'Qué esperar',
             lineas: [
                 'Un tiempo de alabanza y adoración, oración y la predicación de la Palabra.',
-                'Ven como estés: lo importante es que vengas.',
             ],
         },
         {
@@ -38,7 +37,7 @@ export const visita = {
         {
             icono: 'mensaje',
             titulo: '¿Tienes preguntas?',
-            lineas: ['Escríbenos por Facebook y con gusto te ayudamos.'],
+            lineas: ['Escríbenos por Facebook.'],
             boton: {
                 texto: 'Enviar mensaje',
                 enlace: 'https://m.me/EbenezerDallasGerizim',

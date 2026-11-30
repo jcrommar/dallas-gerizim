@@ -198,7 +198,7 @@ const LiveStream = () => {
                                             </NextBox>
                                         )}
                                         <OfflineText>
-                                            Deja esta página abierta: el video aparecerá solo cuando comencemos.
+                                            El video aparecerá solo cuando comencemos.
                                         </OfflineText>
                                     </>
                                 )}
