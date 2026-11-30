@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link as LinkR } from 'react-router-dom';
+import { congreso, congresoVisible } from '../../data/congreso';
 import {
     SidebarContainer,
     Icon,
@@ -25,9 +26,11 @@ const Sidebar = ({ isOpen, toggle }) => {
                             
                         </SidebarImg>
                     </SidebarLink>
-                    <SidebarLink as={LinkR} to="/congreso" onClick={toggle}>
-                        Congreso 2027
-                    </SidebarLink>
+                    {congresoVisible() && (
+                        <SidebarLink as={LinkR} to="/congreso" onClick={toggle}>
+                            {`Congreso ${congreso.anio}`}
+                        </SidebarLink>
+                    )}
                     <SidebarLink to="about" onClick={toggle}>
                         Pastores
                     </SidebarLink>

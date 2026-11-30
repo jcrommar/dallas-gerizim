@@ -2,8 +2,8 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
     FaArrowLeft, FaMapMarkerAlt, FaHotel, FaUtensils, FaCamera, FaPlane,
-    FaTrain, FaCar, FaInfoCircle, FaThermometerHalf, FaDollarSign, FaPlug,
-    FaPhoneAlt, FaLanguage, FaRegCommentDots, FaRegCalendarAlt, FaExternalLinkAlt,
+    FaTrain, FaCar, FaInfoCircle, FaThermometerHalf,
+    FaRegCommentDots, FaRegCalendarAlt, FaExternalLinkAlt, FaRegClock,
 } from 'react-icons/fa';
 import { congreso, hoteles, restaurantes, atracciones } from '../../data/congreso';
 import {
@@ -11,7 +11,7 @@ import {
     HeroActions, BtnPrimary, BtnGhost, SubNav, SubNavInner, SubNavLink, Section, Inner,
     SectionHead, Kicker, H2, Lead, Grid, Card, CardTitle, CardText, CardMeta, CardLinks,
     TextLink, Soon, Speakers, Speaker, SpeakerPhoto, SpeakerRole, SpeakerName, DayCols,
-    Day, DayTitle, Slot, FlyerImg, DetailsRow, Category, CategoryTitle, Pill, IconBadge,
+    Day, DayName, DayDate, Session, FlyerImg, DetailsRow, Category, CategoryTitle, Pill, IconBadge,
     TipGrid, Tip, Callout, ContactBand,
 } from './CongresoElements';
 
@@ -22,6 +22,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 const secciones = [
     ['detalles', 'Detalles'],
+    ['horarios', 'Horarios'],
     ['hospedaje', 'Hospedaje'],
     ['comida', 'Dónde comer'],
     ['visitar', 'Qué visitar'],
@@ -39,7 +40,7 @@ const Congreso = () => {
         return () => { document.title = anterior; };
     }, [titulo]);
 
-    const { fechas, predicadores, programa, registro, flyer } = congreso;
+    const { fechas, predicadores, horarios, registro, flyer } = congreso;
 
     return (
         <Page>
@@ -102,34 +103,43 @@ const Congreso = () => {
                             ) : (
                                 <Soon>Muy pronto anunciaremos a los predicadores invitados.</Soon>
                             )}
-
-                            <CategoryTitle>Programa</CategoryTitle>
-                            {programa.length ? (
-                                <DayCols>
-                                    {programa.map((d) => (
-                                        <Day key={d.dia}>
-                                            <DayTitle>{d.dia}</DayTitle>
-                                            {d.actividades.map((a) => (
-                                                <Slot key={a.hora + a.titulo}><strong>{a.hora}</strong><span>{a.titulo}</span></Slot>
-                                            ))}
-                                        </Day>
-                                    ))}
-                                </DayCols>
-                            ) : (
-                                <Soon>
-                                    {fechas && fechas.dias
-                                        ? `${fechas.dias.join(' · ')} — horarios por anunciar.`
-                                        : 'El programa completo se publicará aquí cuando esté listo.'}
-                                </Soon>
-                            )}
                         </div>
                         {flyer && <FlyerImg src={flyer} alt={`Flyer del ${titulo}`} />}
                     </DetailsRow>
                 </Inner>
             </Section>
 
+            {/* HORARIOS */}
+            <Section id="horarios" alt>
+                <Inner>
+                    <SectionHead>
+                        <Kicker><FaRegClock aria-hidden="true" /> Horarios</Kicker>
+                        <H2>Horarios del congreso</H2>
+                        {fechas && <Lead>{fechas.texto} · Hora del centro (Dallas)</Lead>}
+                    </SectionHead>
+                    {horarios && horarios.length ? (
+                        <DayCols>
+                            {horarios.map((d) => (
+                                <Day key={d.dia + d.fecha}>
+                                    <DayName>{d.dia}</DayName>
+                                    <DayDate>{d.fecha}</DayDate>
+                                    {d.sesiones.map((x) => (
+                                        <Session key={x.nombre + x.hora}>
+                                            <span>{x.nombre}</span>
+                                            <strong>{x.hora}</strong>
+                                        </Session>
+                                    ))}
+                                </Day>
+                            ))}
+                        </DayCols>
+                    ) : (
+                        <Soon>Los horarios se publicarán aquí muy pronto.</Soon>
+                    )}
+                </Inner>
+            </Section>
+
             {/* HOSPEDAJE */}
-            <Section id="hospedaje" alt>
+            <Section id="hospedaje">
                 <Inner>
                     <SectionHead>
                         <Kicker><FaHotel aria-hidden="true" /> Hospedaje</Kicker>
@@ -157,7 +167,7 @@ const Congreso = () => {
             </Section>
 
             {/* COMIDA */}
-            <Section id="comida">
+            <Section id="comida" alt>
                 <Inner>
                     <SectionHead>
                         <Kicker><FaUtensils aria-hidden="true" /> Dónde comer</Kicker>
@@ -182,7 +192,7 @@ const Congreso = () => {
             </Section>
 
             {/* QUÉ VISITAR */}
-            <Section id="visitar" alt>
+            <Section id="visitar">
                 <Inner>
                     <SectionHead>
                         <Kicker><FaCamera aria-hidden="true" /> Qué visitar</Kicker>
@@ -205,7 +215,7 @@ const Congreso = () => {
             </Section>
 
             {/* CÓMO LLEGAR */}
-            <Section id="llegar">
+            <Section id="llegar" alt>
                 <Inner>
                     <SectionHead>
                         <Kicker><FaPlane aria-hidden="true" /> Cómo llegar</Kicker>
@@ -258,13 +268,13 @@ const Congreso = () => {
             </Section>
 
             {/* CONSEJOS */}
-            <Section id="consejos" alt>
+            <Section id="consejos">
                 <Inner>
                     <SectionHead>
                         <Kicker><FaInfoCircle aria-hidden="true" /> Consejos</Kicker>
                         <H2>Bueno saber antes de venir</H2>
                     </SectionHead>
-                    <TipGrid>
+                    <TipGrid cols={2}>
                         <Tip>
                             <FaThermometerHalf aria-hidden="true" />
                             <strong>Clima en enero</strong>
@@ -272,29 +282,6 @@ const Congreso = () => {
                                 Días frescos y noches frías: en promedio 14 °C (57 °F) de día y 3 °C (37 °F) de noche.
                                 A veces hay heladas, así que trae abrigo.
                             </span>
-                        </Tip>
-                        <Tip>
-                            <FaDollarSign aria-hidden="true" />
-                            <strong>Dinero y propinas</strong>
-                            <span>
-                                Se usan dólares y casi todo acepta tarjeta. En restaurantes se acostumbra dejar 15–20% de propina.
-                                Los precios no incluyen el impuesto de venta, que se suma al pagar.
-                            </span>
-                        </Tip>
-                        <Tip>
-                            <FaPlug aria-hidden="true" />
-                            <strong>Electricidad</strong>
-                            <span>120 V con enchufes de patas planas (tipo A/B). Si vienes de fuera de América, trae un adaptador.</span>
-                        </Tip>
-                        <Tip>
-                            <FaPhoneAlt aria-hidden="true" />
-                            <strong>Emergencias</strong>
-                            <span>Marca 911 para policía, bomberos o ambulancia.</span>
-                        </Tip>
-                        <Tip>
-                            <FaLanguage aria-hidden="true" />
-                            <strong>Idioma</strong>
-                            <span>En el área de Dallas se habla mucho español; en tiendas y restaurantes es común encontrar quien te atienda en español.</span>
                         </Tip>
                         <Tip>
                             <FaCar aria-hidden="true" />

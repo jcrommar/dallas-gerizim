@@ -19,6 +19,7 @@ import {
     NavLogoImg,
     FooterLinkLocal,
 } from './FooterElements';
+import { congreso, congresoVisible } from '../../data/congreso';
 
 const toggleHome = () => {
     scroll.scrollToTop();
@@ -60,7 +61,7 @@ const Footer = () => {
                         <FooterLinkItems>
                             <FooterLinkTitle>Transmisiones</FooterLinkTitle>
                                 <FooterLink to="/youtube">Live</FooterLink>
-                                <FooterLink to="/congreso">Congreso 2027</FooterLink>
+                                {congresoVisible() && <FooterLink to="/congreso">{`Congreso ${congreso.anio}`}</FooterLink>}
                         </FooterLinkItems>
                     </FooterLinksWrapper>
                     <FooterLinksWrapper>

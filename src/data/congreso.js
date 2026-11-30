@@ -1,7 +1,12 @@
 // CONGRESO DE LA PALABRA
 // ----------------------------------------------------------------------------
 // Todo lo que muestra la página /congreso sale de este archivo.
-// Mientras "fechas", "predicadores" o "programa" estén vacíos, la página
+//
+// CUÁNDO SE MUESTRA: la página y el enlace "Congreso" del menú solo aparecen
+// entre las fechas de "mostrar" (hora de Dallas). Fuera de esas fechas la
+// página se oculta sola y /congreso lleva al inicio.
+// Para el próximo año: cambia "anio", "mostrar", "fechas" y "horarios".
+// Mientras "fechas", "predicadores" u "horarios" estén vacíos, la página
 // muestra "Por anunciar". Cuando tengas los datos, llénalos y vuelve a publicar.
 //
 // Fotos de predicadores y flyer: ponlas en public/images y escribe
@@ -16,19 +21,35 @@ export const congreso = {
     // Lema o tema del congreso (opcional). Ej: 'El Deleite'
     lema: '',
 
-    // Fechas. Ej: { texto: '21 al 24 de enero, 2027', dias: ['Jueves 21', 'Viernes 22', 'Sábado 23', 'Domingo 24'] }
-    // Déjalo en null mientras no estén confirmadas.
-    fechas: null,
+    // Desde y hasta cuándo se muestra la página (AAAA-MM-DD, ambos días incluidos)
+    mostrar: { desde: '2026-11-30', hasta: '2027-01-31' },
+
+    // Fechas del congreso (déjalo en null si aún no están confirmadas)
+    fechas: { texto: '28 al 31 de enero, 2027' },
+
+    // Horarios por día
+    horarios: [
+        { dia: 'Jueves', fecha: '28 de enero', sesiones: [
+            { nombre: 'Noche', hora: '5:00 PM – 9:00 PM' },
+        ] },
+        { dia: 'Viernes', fecha: '29 de enero', sesiones: [
+            { nombre: 'Mañana', hora: '8:00 AM – 1:00 PM' },
+            { nombre: 'Noche', hora: '5:00 PM – 9:00 PM' },
+        ] },
+        { dia: 'Sábado', fecha: '30 de enero', sesiones: [
+            { nombre: 'Mañana', hora: '8:00 AM – 1:00 PM' },
+            { nombre: 'Noche', hora: '5:00 PM – 9:00 PM' },
+        ] },
+        { dia: 'Domingo', fecha: '31 de enero', sesiones: [
+            { nombre: 'Mañana', hora: '9:00 AM – 1:00 PM' },
+        ] },
+    ],
 
     // Flyer oficial (opcional). Ej: '/images/congreso_2027.jpg'
     flyer: '',
 
     // Predicadores. Ej: { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '/images/raul.jpg' }
     predicadores: [],
-
-    // Programa por día. Ej:
-    // { dia: 'Jueves 21', actividades: [{ hora: '7:00 PM', titulo: 'Servicio de apertura' }] }
-    programa: [],
 
     // Registro o inscripción (opcional). Ej: { texto: 'Regístrate', enlace: 'https://...' }
     registro: null,
@@ -91,3 +112,12 @@ export const atracciones = [
     { nombre: 'AT&T Stadium', zona: 'Arlington · ~40 min', texto: 'El estadio de los Dallas Cowboys. Ofrecen recorridos guiados.' },
     { nombre: 'NorthPark Center', zona: 'North Dallas · ~15 min', texto: 'Uno de los centros comerciales más conocidos de Dallas.' },
 ];
+
+// ¿Se debe mostrar la página hoy? (según la hora de Dallas)
+export const congresoVisible = (ahora = new Date()) => {
+    const hoy = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(ahora); // AAAA-MM-DD
+    const { desde, hasta } = congreso.mostrar || {};
+    return Boolean(desde && hasta && hoy >= desde && hoy <= hasta);
+};

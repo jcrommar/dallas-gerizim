@@ -358,32 +358,55 @@ export const SpeakerName = styled.span`
 
 export const DayCols = styled.div`
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+
+    @media screen and (max-width: 960px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media screen and (max-width: 480px) { grid-template-columns: 1fr; }
 `;
 
 export const Day = styled.div`
     background: ${c('white')};
-    border-radius: 14px;
-    padding: 20px;
-    border-top: 3px solid ${c('brass')};
-`;
-
-export const DayTitle = styled.h4`
-    color: ${c('navy')};
-    font-size: 18px;
-    margin-bottom: 10px;
-`;
-
-export const Slot = styled.div`
+    border-radius: 16px;
+    padding: 24px 22px;
+    border-top: 4px solid ${c('brass')};
     display: flex;
-    gap: 12px;
-    padding: 6px 0;
+    flex-direction: column;
+`;
+
+export const DayName = styled.h3`
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-weight: 400;
+    color: ${c('navy')};
+    font-size: 32px;
+    line-height: 1.1;
+`;
+
+export const DayDate = styled.p`
+    color: ${c('brassDark')};
+    font-weight: 700;
     font-size: 15px;
+    margin: 4px 0 14px;
+`;
+
+export const Session = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(20, 35, 60, 0.08);
+
+    span {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #5A6474;
+    }
 
     strong {
         color: ${c('navy')};
-        min-width: 72px;
+        font-size: 19px;
     }
 `;
 
@@ -475,7 +498,7 @@ export const Callout = styled.div`
 
 export const TipGrid = styled.div`
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(${({ cols }) => cols || 3}, minmax(0, 1fr));
     gap: 20px;
 
     @media screen and (max-width: 960px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

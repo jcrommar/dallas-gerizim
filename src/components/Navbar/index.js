@@ -3,6 +3,7 @@ import { FaBars } from 'react-icons/fa';
 import { IconContext } from 'react-icons/lib';
 import { animateScroll as scroll } from 'react-scroll';
 import { Link as LinkR } from 'react-router-dom';
+import { congreso, congresoVisible } from '../../data/congreso';
 import {
     Nav, 
     NavbarContainer, 
@@ -45,9 +46,11 @@ const Navbar = ({ toggle }) => {
                         <FaBars style={{ color: theme.colors.brass }}/>
                     </MobileIcon>
                     <NavMenu>
-                        <NavItem>
-                            <NavLinks as={LinkR} to="/congreso">Congreso 2027</NavLinks>
-                        </NavItem>
+                        {congresoVisible() && (
+                            <NavItem>
+                                <NavLinks as={LinkR} to="/congreso">{`Congreso ${congreso.anio}`}</NavLinks>
+                            </NavItem>
+                        )}
                         <NavItem>
                             <NavLinks 
                             to="about" 
