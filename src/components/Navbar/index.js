@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FaBars } from 'react-icons/fa';
 import { IconContext } from 'react-icons/lib';
 import { animateScroll as scroll } from 'react-scroll';
+import { Link as LinkR } from 'react-router-dom';
 import {
     Nav, 
     NavbarContainer, 
@@ -44,16 +45,9 @@ const Navbar = ({ toggle }) => {
                         <FaBars style={{ color: theme.colors.brass }}/>
                     </MobileIcon>
                     <NavMenu>
-                        {/*<NavItem>
-                            <NavLinks 
-                            to="evento" 
-                            smooth={true} 
-                            duration={500} 
-                            spy={true} 
-                            exact='true' 
-                            offset={-80}
-                            >Congreso</NavLinks>
-                        </NavItem>*/}
+                        <NavItem>
+                            <NavLinks as={LinkR} to="/congreso">Congreso 2027</NavLinks>
+                        </NavItem>
                         <NavItem>
                             <NavLinks 
                             to="about" 

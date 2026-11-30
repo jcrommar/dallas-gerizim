@@ -5,6 +5,7 @@ import theme from './theme';
 import {BrowserRouter as Router, Switch, Route} from 'react-router-dom';
 import Index from './pages';
 import SigninPage from './pages/youtube';
+import CongresoPage from './pages/congreso';
 
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
       <Switch>
           <Route path="/" component={Index} exact />
           <Route path="/youtube" component={SigninPage} exact />
+          <Route path={['/congreso', '/congreso2027']} component={CongresoPage} exact />
       </Switch>
     </Router>
     </ThemeProvider>

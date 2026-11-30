@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link as LinkR } from 'react-router-dom';
 import {
     SidebarContainer,
     Icon,
@@ -24,9 +25,9 @@ const Sidebar = ({ isOpen, toggle }) => {
                             
                         </SidebarImg>
                     </SidebarLink>
-                    {/*<SidebarLink to="evento" onClick={toggle}>
-                        Congreso
-                    </SidebarLink>*/}
+                    <SidebarLink as={LinkR} to="/congreso" onClick={toggle}>
+                        Congreso 2027
+                    </SidebarLink>
                     <SidebarLink to="about" onClick={toggle}>
                         Pastores
                     </SidebarLink>

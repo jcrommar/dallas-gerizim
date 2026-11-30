@@ -60,6 +60,7 @@ const Footer = () => {
                         <FooterLinkItems>
                             <FooterLinkTitle>Transmisiones</FooterLinkTitle>
                                 <FooterLink to="/youtube">Live</FooterLink>
+                                <FooterLink to="/congreso">Congreso 2027</FooterLink>
                         </FooterLinkItems>
                     </FooterLinksWrapper>
                     <FooterLinksWrapper>
