@@ -6,57 +6,63 @@ import { FaTimes } from 'react-icons/fa';
 export const SidebarContainer = styled.aside`
     position: fixed;
     z-index: 999;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: ${({ theme }) => theme.colors.navy};
-    display: grid;
-    align-items: center;
-    top: 0;
-    left: 0;
-    transition: 0.3s ease-in-out;
-    opacity: ${({ isOpen }) => (isOpen ? '100%' : '0')};
-    top: ${({ isOpen }) => (isOpen ? '0' : '-100%')};
+    overflow-y: auto;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    opacity: ${({ isOpen }) => (isOpen ? 1 : 0)};
+    transform: translateY(${({ isOpen }) => (isOpen ? '0' : '-100%')});
+    pointer-events: ${({ isOpen }) => (isOpen ? 'auto' : 'none')};
 `;
 
 export const CloseIcon = styled(FaTimes)`
-    color: #fff;
+    color: ${({ theme }) => theme.colors.cream};
 `;
 
-export const Icon = styled.div`
+export const Icon = styled.button`
     position: absolute;
-    top: 1.2rem;
-    right: 1.5rem;
+    top: 14px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
-    font-size: 2rem;
+    border: 0;
+    font-size: 1.6rem;
     cursor: pointer;
-    outline: none;
 `;
 
 export const SidebarWrapper = styled.div`
-    color: #fff;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 32px 40px;
+    color: ${({ theme }) => theme.colors.cream};
 `;
 
 export const SidebarImg = styled.img`
-    cursor: pointer;
-    height: 150px;
-    width: 150px;
-    margin-bottom: 120px;
-    display: grid;
-    text-align: center;
-
-    @media screen and (max-width: 480px) {
-        grid-template-rows: repeat(6, 60px);
-    }
+    width: 120px;
+    height: auto;
+    margin-bottom: 36px;
 `;
 
 export const SidebarMenu = styled.ul`
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(6, 80px);
-    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+`;
 
-    @media screen and (max-width: 480px) {
-        grid-template-rows: repeat(6, 60px);
+export const SidebarItem = styled.li`
+    border-top: 1px solid rgba(245, 241, 234, 0.12);
+
+    &:last-child {
+        border-bottom: 1px solid rgba(245, 241, 234, 0.12);
     }
 `;
 
@@ -64,44 +70,75 @@ export const SidebarLink = styled(LinkS)`
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
-    text-decoration: none;
-    list-style: none;
-    transition: 0.2s ease-in-out;
+    gap: 10px;
+    min-height: 58px;
+    font-size: 1.35rem;
+    font-weight: 500;
     text-decoration: none;
     color: ${({ theme }) => theme.colors.cream};
     cursor: pointer;
-    text-decoration: overline;
+    transition: color 0.2s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+        color: ${({ theme }) => theme.colors.brassLight};
+    }
+`;
+
+export const Highlight = styled(LinkR)`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+    min-height: 52px;
+    margin-bottom: 20px;
+    border: 1px solid ${({ theme }) => theme.colors.brass};
+    border-radius: 999px;
+    color: ${({ theme }) => theme.colors.brass};
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+
+    span {
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        background: ${({ theme }) => theme.colors.brass};
+        color: ${({ theme }) => theme.colors.navy};
+        padding: 3px 8px;
+        border-radius: 999px;
+    }
 
     &:hover {
-        color: ${({ theme }) => theme.colors.brassLight};
-        transition: 0.2s ease-in-out;
+        background: ${({ theme }) => theme.colors.brass};
+        color: ${({ theme }) => theme.colors.navy};
     }
 `;
 
 export const SideBtnWrap = styled.div`
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 28px;
 `;
 
 export const SidebarRoute = styled(LinkR)`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
     border-radius: 999px;
     background: ${({ theme }) => theme.colors.brass};
-    white-space: nowrap;
-    padding: 16px 64px;
     color: ${({ theme }) => theme.colors.navy};
-    font-size: 16px;
-    font-weight: bold;
-    outline: none;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
+    font-size: 1.05rem;
+    font-weight: 700;
     text-decoration: none;
+    transition: all 0.2s ease-in-out;
 
     &:hover {
-        transition: all 0.2s ease-in-out;
         background: ${({ theme }) => theme.colors.cream};
-        color: ${({ theme }) => theme.colors.navy};
     }
 `;
