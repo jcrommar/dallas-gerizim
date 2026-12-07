@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ButtonLink } from '../ButtonElement';
 import { eventos } from '../../data/events';
 import {
@@ -104,9 +105,18 @@ const EventSection = ({ id }) => {
                                 <MoreList>
                                     <TopLine as="h3">También próximamente</TopLine>
                                     {resto.slice(0, 3).map((e) => (
-                                        <MoreItem key={e.titulo + e.fecha}>
-                                            <strong>{e.titulo}</strong>
-                                            <span>{rango(e)}{e.hora ? ` · ${e.hora}` : ''}</span>
+                                        <MoreItem
+                                            key={e.titulo + e.fecha}
+                                            {...(e.enlace && e.enlace.startsWith('/')
+                                                ? { as: Link, to: e.enlace }
+                                                : { as: 'a', href: e.enlace || FACEBOOK, target: '_blank', rel: 'noopener noreferrer' })}
+                                        >
+                                            {e.imagen && <img src={e.imagen} alt={`Flyer: ${e.titulo}`} />}
+                                            <div>
+                                                <strong>{e.titulo}</strong>
+                                                <span>{rango(e)}{e.hora ? ` · ${e.hora}` : ''}</span>
+                                                <em>Ver detalles →</em>
+                                            </div>
                                         </MoreItem>
                                     ))}
                                 </MoreList>

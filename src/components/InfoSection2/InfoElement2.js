@@ -122,15 +122,45 @@ export const MoreList = styled.div`
 
 export const MoreItem = styled.div`
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    gap: 18px;
+    padding: 10px;
+    margin: 0 -10px;
+    border-radius: 12px;
+    text-decoration: none;
     color: ${({ theme }) => theme.colors.ink};
     font-size: 16px;
+    transition: background 0.2s ease-in-out;
+
+    img {
+        width: 104px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 8px;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(14, 26, 46, 0.18);
+    }
+
+    div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
 
     strong {
         color: ${({ theme }) => theme.colors.navy};
         font-size: 18px;
     }
+
+    em {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 14px;
+        color: ${({ theme }) => theme.colors.brassDark};
+        margin-top: 4px;
+    }
+
+    &:hover { background: rgba(184, 148, 86, 0.1); }
 `;
 
 export const EmptyWrap = styled.div`
