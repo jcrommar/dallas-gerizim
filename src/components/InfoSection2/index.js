@@ -48,11 +48,14 @@ export const proximosEventos = (lista = eventos, hoy = new Date()) => {
         .sort((a, b) => toDate(a.fecha) - toDate(b.fecha));
 };
 
-const BotonInfo = ({ href, children }) => (
-    <ButtonLink as="a" href={href} target="_blank" rel="noopener noreferrer">
-        {children}
-    </ButtonLink>
-);
+// Links to pages on this site ('/congreso') stay in the same tab; others open a new one
+const BotonInfo = ({ href, children }) => (href.startsWith('/')
+    ? <ButtonLink to={href}>{children}</ButtonLink>
+    : (
+        <ButtonLink as="a" href={href} target="_blank" rel="noopener noreferrer">
+            {children}
+        </ButtonLink>
+    ));
 
 const EventSection = ({ id }) => {
     const proximos = proximosEventos();
