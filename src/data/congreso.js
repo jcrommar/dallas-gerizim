@@ -50,8 +50,8 @@ export const congreso = {
 
     // Predicadores. Ej: { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '/images/raul.jpg' }
     predicadores: [
-        { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '/images/predicadores/raul.jpg' },
         { titulo: 'Apóstol', nombre: 'Sergio Enríquez', foto: '/images/predicadores/sergio.jpg' },
+        { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '/images/predicadores/raul.jpg' },
         { titulo: 'Pastor', nombre: 'Estuardo Bran', foto: '/images/predicadores/estuardo.jpg' },
         { titulo: 'Profeta', nombre: 'Alex Burgos', foto: '/images/predicadores/alex.jpg' },
         { titulo: 'Pastor', nombre: 'Ramiro Monterroso', foto: '/images/predicadores/ramiro.jpg' },

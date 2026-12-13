@@ -358,7 +358,10 @@ export const FlyerImg = styled.img`
 
 export const Speakers = styled.div`
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 220px));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    @media screen and (max-width: 960px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media screen and (max-width: 600px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     gap: 20px;
     margin-bottom: 40px;
 `;

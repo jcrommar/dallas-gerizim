@@ -25,7 +25,7 @@ export const eventos = [
         titulo: 'Congreso de la Palabra 2027',
         fecha: '2027-01-21',
         fechaFin: '2027-01-24',
-        detalle: 'Raúl Martínez · Sergio Enríquez · Estuardo Bran · Alex Burgos · Ramiro Monterroso',
+        detalle: 'Sergio Enríquez · Raúl Martínez · Estuardo Bran · Alex Burgos · Ramiro Monterroso',
         imagen: '/images/congreso_2027.jpg',
         enlace: '/congreso',
     },
