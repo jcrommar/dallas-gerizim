@@ -322,7 +322,7 @@ export const FlyerImg = styled.img`
 
 export const Speakers = styled.div`
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(180px, 220px));
     gap: 20px;
     margin-bottom: 40px;
 `;
@@ -331,6 +331,24 @@ export const Speaker = styled.div`
     display: flex;
     flex-direction: column;
     gap: 2px;
+    background: ${c('white')};
+    border: 1px solid rgba(20, 35, 60, 0.08);
+    border-radius: 16px;
+    padding: 18px;
+`;
+
+export const SpeakerInitials = styled.div`
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: ${c('navy')};
+    color: ${c('brass')};
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 `;
 
 export const SpeakerPhoto = styled.img`

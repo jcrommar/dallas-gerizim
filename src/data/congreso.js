@@ -25,22 +25,22 @@ export const congreso = {
     mostrar: { desde: '2026-11-30', hasta: '2027-01-31' },
 
     // Fechas del congreso (déjalo en null si aún no están confirmadas)
-    fechas: { texto: '28 al 31 de enero, 2027' },
+    fechas: { texto: '21 al 24 de enero, 2027' },
 
     // Horarios por día
     horarios: [
-        { dia: 'Jueves', fecha: '28 de enero', sesiones: [
+        { dia: 'Jueves', fecha: '21 de enero', sesiones: [
             { nombre: 'Noche', hora: '5:00 PM – 9:00 PM' },
         ] },
-        { dia: 'Viernes', fecha: '29 de enero', sesiones: [
+        { dia: 'Viernes', fecha: '22 de enero', sesiones: [
             { nombre: 'Mañana', hora: '8:00 AM – 1:00 PM' },
             { nombre: 'Noche', hora: '5:00 PM – 9:00 PM' },
         ] },
-        { dia: 'Sábado', fecha: '30 de enero', sesiones: [
+        { dia: 'Sábado', fecha: '23 de enero', sesiones: [
             { nombre: 'Mañana', hora: '8:00 AM – 1:00 PM' },
             { nombre: 'Noche', hora: '5:00 PM – 9:00 PM' },
         ] },
-        { dia: 'Domingo', fecha: '31 de enero', sesiones: [
+        { dia: 'Domingo', fecha: '24 de enero', sesiones: [
             { nombre: 'Mañana', hora: '9:00 AM – 1:00 PM' },
         ] },
     ],
@@ -49,7 +49,16 @@ export const congreso = {
     flyer: '',
 
     // Predicadores. Ej: { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '/images/raul.jpg' }
-    predicadores: [],
+    predicadores: [
+        { titulo: 'Apóstol', nombre: 'Raúl Martínez', foto: '/images/predicadores/raul.jpg' },
+        { titulo: 'Apóstol', nombre: 'Sergio Enríquez', foto: '/images/predicadores/sergio.jpg' },
+        { titulo: 'Pastor', nombre: 'Estuardo Bran', foto: '/images/predicadores/estuardo.jpg' },
+        { titulo: 'Profeta', nombre: 'Alex Burgos', foto: '/images/predicadores/alex.jpg' },
+        { titulo: 'Pastor', nombre: 'Ramiro Monterroso', foto: '/images/predicadores/ramiro.jpg' },
+    ],
+
+    // true = muestra "Más predicadores por anunciar" debajo de la lista
+    masPorAnunciar: false,
 
     // Registro o inscripción (opcional). Ej: { texto: 'Regístrate', enlace: 'https://...' }
     registro: null,

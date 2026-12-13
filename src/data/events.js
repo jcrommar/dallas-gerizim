@@ -23,9 +23,9 @@ export const eventos = [
     },
     {
         titulo: 'Congreso de la Palabra 2027',
-        fecha: '2027-01-28',
-        fechaFin: '2027-01-31',
-        detalle: 'Apóstol Sergio Enríquez · Apóstol Raúl Martínez',
+        fecha: '2027-01-21',
+        fechaFin: '2027-01-24',
+        detalle: 'Raúl Martínez · Sergio Enríquez · Estuardo Bran · Alex Burgos · Ramiro Monterroso',
         imagen: '/images/congreso_2027.jpg',
         enlace: '/congreso',
     },
