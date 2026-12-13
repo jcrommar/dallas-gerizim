@@ -5,14 +5,14 @@ import {
     FaTrain, FaCar, FaInfoCircle, FaThermometerHalf,
     FaRegCommentDots, FaRegCalendarAlt, FaExternalLinkAlt, FaRegClock,
 } from 'react-icons/fa';
-import { congreso, hoteles, restaurantes, atracciones } from '../../data/congreso';
+import { congreso, hoteles, casas, restaurantes, atracciones } from '../../data/congreso';
 import {
     Page, TopBar, Logo, BackLink, Hero, HeroInner, Eyebrow, HeroTitle, HeroLema, HeroMeta,
     HeroActions, BtnPrimary, BtnGhost, SubNav, SubNavInner, SubNavLink, Section, Inner,
     SectionHead, Kicker, H2, Lead, Grid, Card, CardTitle, CardText, CardMeta, CardLinks,
     TextLink, Soon, Speakers, Speaker, SpeakerPhoto, SpeakerInitials, SpeakerRole, SpeakerName, DayCols,
     Day, DayName, DayDate, Session, FlyerImg, DetailsRow, Category, CategoryTitle, Pill, IconBadge,
-    TipGrid, Tip, Callout, ContactBand,
+    TipGrid, Tip, Callout, ContactBand, AltStay, AltStayLinks,
 } from './CongresoElements';
 
 const IGLESIA = `${congreso.sede.direccion}, ${congreso.sede.ciudad}`;
@@ -23,10 +23,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const secciones = [
     ['detalles', 'Detalles'],
     ['horarios', 'Horarios'],
+    ['llegar', 'Cómo llegar'],
     ['hospedaje', 'Hospedaje'],
     ['comida', 'Dónde comer'],
     ['visitar', 'Qué visitar'],
-    ['llegar', 'Cómo llegar'],
     ['consejos', 'Consejos'],
 ];
 
@@ -235,84 +235,8 @@ const Congreso = () => {
                 </Inner>
             </Section>
 
-            {/* HOSPEDAJE */}
-            <Section id="hospedaje">
-                <Inner>
-                    <SectionHead data-reveal>
-                        <Kicker><FaHotel aria-hidden="true" /> Hospedaje</Kicker>
-                        <H2>Dónde quedarte</H2>
-                        <Lead>
-                            Hoteles en Richardson, a pocos minutos de la iglesia. Te recomendamos
-                            reservar con anticipación.
-                        </Lead>
-                    </SectionHead>
-                    <Grid>
-                        {hoteles.map((h, i) => (
-                            <Card key={h.nombre} data-reveal style={{ '--d': `${i * 70}ms` }}>
-                                <CardTitle>{h.nombre}</CardTitle>
-                                <CardMeta>{h.direccion}</CardMeta>
-                                {h.nota && <CardText>{h.nota}</CardText>}
-                                {h.codigo && <Pill>Código de grupo: {h.codigo}</Pill>}
-                                <CardLinks>
-                                    <TextLink href={mapa(`${h.nombre}, ${h.direccion}`)} {...ext}>Ver hotel</TextLink>
-                                    <TextLink href={ruta(h.direccion)} {...ext}>Ruta a la iglesia</TextLink>
-                                </CardLinks>
-                            </Card>
-                        ))}
-                    </Grid>
-                </Inner>
-            </Section>
-
-            {/* COMIDA */}
-            <Section id="comida" alt>
-                <Inner>
-                    <SectionHead data-reveal>
-                        <Kicker><FaUtensils aria-hidden="true" /> Dónde comer</Kicker>
-                        <H2>Restaurantes</H2>
-                        <Lead>Algunas opciones cerca de la iglesia y algunos clásicos de Texas que vale la pena probar.</Lead>
-                    </SectionHead>
-                    <Grid cols={3}>
-                        {restaurantes.map((c, i) => (
-                            <Category key={c.categoria} data-reveal style={{ '--d': `${i * 70}ms` }}>
-                                <CategoryTitle>{c.categoria}</CategoryTitle>
-                                {c.lugares.map((r) => (
-                                    <a key={r.nombre} href={mapa(`${r.nombre} ${r.zona.split('(')[0]} TX`)} {...ext}>
-                                        <strong>{r.nombre}</strong>
-                                        <span>{r.zona}</span>
-                                        <FaExternalLinkAlt aria-hidden="true" />
-                                    </a>
-                                ))}
-                            </Category>
-                        ))}
-                    </Grid>
-                </Inner>
-            </Section>
-
-            {/* QUÉ VISITAR */}
-            <Section id="visitar">
-                <Inner>
-                    <SectionHead data-reveal>
-                        <Kicker><FaCamera aria-hidden="true" /> Qué visitar</Kicker>
-                        <H2>Conoce Dallas–Fort Worth</H2>
-                        <Lead>Si te quedas unos días más, aquí hay lugares que vale la pena conocer. Tiempos aproximados en auto desde la iglesia.</Lead>
-                    </SectionHead>
-                    <Grid>
-                        {atracciones.map((a, i) => (
-                            <Card key={a.nombre} data-reveal style={{ '--d': `${i * 70}ms` }}>
-                                <CardMeta>{a.zona}</CardMeta>
-                                <CardTitle>{a.nombre}</CardTitle>
-                                <CardText>{a.texto}</CardText>
-                                <CardLinks>
-                                    <TextLink href={mapa(`${a.nombre} TX`)} {...ext}>Ver en el mapa</TextLink>
-                                </CardLinks>
-                            </Card>
-                        ))}
-                    </Grid>
-                </Inner>
-            </Section>
-
             {/* CÓMO LLEGAR */}
-            <Section id="llegar" alt>
+            <Section id="llegar">
                 <Inner>
                     <SectionHead data-reveal>
                         <Kicker><FaPlane aria-hidden="true" /> Cómo llegar</Kicker>
@@ -361,6 +285,95 @@ const Congreso = () => {
                             <TextLink href={mapa(IGLESIA)} {...ext}>Abrir en Google Maps</TextLink>
                         </div>
                     </Callout>
+                </Inner>
+            </Section>
+
+            {/* HOSPEDAJE */}
+            <Section id="hospedaje" alt>
+                <Inner>
+                    <SectionHead data-reveal>
+                        <Kicker><FaHotel aria-hidden="true" /> Hospedaje</Kicker>
+                        <H2>Dónde quedarte</H2>
+                        <Lead>
+                            Hoteles en Richardson, a pocos minutos de la iglesia. Te recomendamos
+                            reservar con anticipación.
+                        </Lead>
+                    </SectionHead>
+                    <Grid>
+                        {hoteles.map((h, i) => (
+                            <Card key={h.nombre} data-reveal style={{ '--d': `${i * 70}ms` }}>
+                                <CardTitle>{h.nombre}</CardTitle>
+                                <CardMeta>{h.direccion}</CardMeta>
+                                {h.nota && <CardText>{h.nota}</CardText>}
+                                {h.codigo && <Pill>Código de grupo: {h.codigo}</Pill>}
+                                <CardLinks>
+                                    <TextLink href={mapa(`${h.nombre}, ${h.direccion}`)} {...ext}>Ver hotel</TextLink>
+                                    <TextLink href={ruta(h.direccion)} {...ext}>Ruta a la iglesia</TextLink>
+                                </CardLinks>
+                            </Card>
+                        ))}
+                    </Grid>
+                    <AltStay data-reveal>
+                        <div>
+                            <strong>¿Prefieres una casa o un apartamento?</strong>
+                            <span>Busca opciones en Richardson para las fechas del congreso.</span>
+                        </div>
+                        <AltStayLinks>
+                            {casas.map((x) => (
+                                <a key={x.nombre} href={x.enlace} {...ext}>
+                                    {x.nombre} <FaExternalLinkAlt aria-hidden="true" />
+                                </a>
+                            ))}
+                        </AltStayLinks>
+                    </AltStay>
+                </Inner>
+            </Section>
+
+            {/* COMIDA */}
+            <Section id="comida">
+                <Inner>
+                    <SectionHead data-reveal>
+                        <Kicker><FaUtensils aria-hidden="true" /> Dónde comer</Kicker>
+                        <H2>Restaurantes</H2>
+                        <Lead>Algunas opciones cerca de la iglesia y algunos clásicos de Texas que vale la pena probar.</Lead>
+                    </SectionHead>
+                    <Grid cols={3}>
+                        {restaurantes.map((c, i) => (
+                            <Category key={c.categoria} data-reveal style={{ '--d': `${i * 70}ms` }}>
+                                <CategoryTitle>{c.categoria}</CategoryTitle>
+                                {c.lugares.map((r) => (
+                                    <a key={r.nombre} href={mapa(`${r.nombre} ${r.zona.split('(')[0]} TX`)} {...ext}>
+                                        <strong>{r.nombre}</strong>
+                                        <span>{r.zona}</span>
+                                        <FaExternalLinkAlt aria-hidden="true" />
+                                    </a>
+                                ))}
+                            </Category>
+                        ))}
+                    </Grid>
+                </Inner>
+            </Section>
+
+            {/* QUÉ VISITAR */}
+            <Section id="visitar" alt>
+                <Inner>
+                    <SectionHead data-reveal>
+                        <Kicker><FaCamera aria-hidden="true" /> Qué visitar</Kicker>
+                        <H2>Conoce Dallas–Fort Worth</H2>
+                        <Lead>Si te quedas unos días más, aquí hay lugares que vale la pena conocer. Tiempos aproximados en auto desde la iglesia.</Lead>
+                    </SectionHead>
+                    <Grid>
+                        {atracciones.map((a, i) => (
+                            <Card key={a.nombre} data-reveal style={{ '--d': `${i * 70}ms` }}>
+                                <CardMeta>{a.zona}</CardMeta>
+                                <CardTitle>{a.nombre}</CardTitle>
+                                <CardText>{a.texto}</CardText>
+                                <CardLinks>
+                                    <TextLink href={mapa(`${a.nombre} TX`)} {...ext}>Ver en el mapa</TextLink>
+                                </CardLinks>
+                            </Card>
+                        ))}
+                    </Grid>
                 </Inner>
             </Section>
 

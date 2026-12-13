@@ -81,6 +81,19 @@ export const hoteles = [
     { nombre: 'Renaissance Dallas Richardson Hotel', direccion: '900 E Lookout Dr, Richardson, TX 75082', nota: '', codigo: '' },
 ];
 
+// CASAS Y APARTAMENTOS — búsquedas en Richardson con las fechas del congreso.
+// Para el próximo año, cambia las fechas en los enlaces (llegada y salida).
+export const casas = [
+    {
+        nombre: 'Airbnb',
+        enlace: 'https://www.airbnb.com/s/Richardson--TX--United-States/homes?checkin=2027-01-21&checkout=2027-01-24',
+    },
+    {
+        nombre: 'Vrbo',
+        enlace: 'https://www.vrbo.com/search?destination=Richardson%2C%20Texas%2C%20United%20States%20of%20America&startDate=2027-01-21&endDate=2027-01-24',
+    },
+];
+
 // RESTAURANTES
 export const restaurantes = [
     {

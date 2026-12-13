@@ -600,3 +600,65 @@ export const ContactBand = styled.section`
         gap: 24px;
     }
 `;
+
+export const AltStay = styled.div`
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    background: ${c('white')};
+    border: 1px solid rgba(20, 35, 60, 0.08);
+    border-radius: 16px;
+    padding: 22px 24px;
+
+    > div:first-child {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    strong {
+        color: ${c('navy')};
+        font-size: 19px;
+    }
+
+    span {
+        font-size: 16px;
+    }
+`;
+
+export const AltStayLinks = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 10px 24px;
+        border-radius: 999px;
+        border: 1px solid ${c('navy')};
+        color: ${c('navy')};
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        transition: all 0.2s ease-in-out;
+    }
+
+    a svg {
+        font-size: 12px;
+        color: ${c('brassDark')};
+        transition: color 0.2s ease-in-out;
+    }
+
+    a:hover {
+        background: ${c('navy')};
+        color: ${c('cream')};
+    }
+
+    a:hover svg { color: ${c('brassLight')}; }
+`;
