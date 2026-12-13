@@ -1,11 +1,33 @@
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 import { Link } from 'react-router-dom';
 
 const c = (k) => ({ theme }) => theme.colors[k];
 
+const rise = keyframes`
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+`;
+
 export const Page = styled.div`
     background: ${c('ivory')};
     color: ${c('ink')};
+
+    /* Cards ease in as they enter the screen (see the reveal effect in index.js) */
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--d, 0ms);
+    }
+
+    [data-reveal][data-shown] {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-reveal] { transform: none; transition: opacity 0.3s ease; transition-delay: 0ms; }
+    }
 `;
 
 export const TopBar = styled.header`
@@ -62,6 +84,17 @@ export const HeroInner = styled.div`
     max-width: 1180px;
     width: 100%;
     margin: 0 auto;
+
+    /* The top of the page eases in, one line after another */
+    > * { animation: ${rise} 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    > *:nth-child(2) { animation-delay: 0.08s; }
+    > *:nth-child(3) { animation-delay: 0.16s; }
+    > *:nth-child(4) { animation-delay: 0.24s; }
+    > *:nth-child(5) { animation-delay: 0.32s; }
+
+    @media (prefers-reduced-motion: reduce) {
+        > * { animation: none; }
+    }
 `;
 
 export const Eyebrow = styled.p`
@@ -179,7 +212,10 @@ export const SubNavLink = styled.a`
     text-decoration: none;
     border-bottom: 3px solid transparent;
 
-    &:hover {
+    transition: color 0.25s ease, border-color 0.25s ease;
+
+    &:hover,
+    &[aria-current='true'] {
         color: ${c('brassLight')};
         border-bottom-color: ${c('brass')};
     }

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
     FaArrowLeft, FaMapMarkerAlt, FaHotel, FaUtensils, FaCamera, FaPlane,
@@ -40,10 +40,99 @@ const Congreso = () => {
         return () => { document.title = anterior; };
     }, [titulo]);
 
+    const [activa, setActiva] = useState('');
+    const pageRef = useRef(null);
+    const navRef = useRef(null);
+
+    // Smooth scroll for in-page links (#hospedaje, etc.), landing just under the sticky menu
+    useEffect(() => {
+        const root = pageRef.current;
+        if (!root) return undefined;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const irA = (id, suave = true) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const navH = navRef.current ? navRef.current.offsetHeight : 0;
+            const top = el.getBoundingClientRect().top + window.pageYOffset - navH + 1;
+            window.scrollTo({ top, behavior: suave && !reduce ? 'smooth' : 'auto' });
+        };
+        const onClick = (e) => {
+            const a = e.target.closest('a[href^="#"]');
+            if (!a || !root.contains(a)) return;
+            const id = a.getAttribute('href').slice(1);
+            if (!document.getElementById(id)) return;
+            e.preventDefault();
+            irA(id);
+            window.history.replaceState(null, '', `#${id}`);
+        };
+        root.addEventListener('click', onClick);
+        // Arriving with a link like /congreso#hospedaje: go there once the page has drawn
+        if (window.location.hash) {
+            const id = window.location.hash.slice(1);
+            requestAnimationFrame(() => irA(id, false));
+        }
+        return () => root.removeEventListener('click', onClick);
+    }, []);
+
+    // Highlight the section you're reading in the sticky menu
+    useEffect(() => {
+        const ids = secciones.map(([id]) => id);
+        let frame = 0;
+        const medir = () => {
+            frame = 0;
+            const navH = navRef.current ? navRef.current.offsetHeight : 0;
+            let actual = '';
+            ids.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top - navH <= window.innerHeight * 0.3) actual = id;
+            });
+            if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) {
+                actual = ids[ids.length - 1];
+            }
+            setActiva(actual);
+        };
+        const onScroll = () => { if (!frame) frame = requestAnimationFrame(medir); };
+        medir();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+            if (frame) cancelAnimationFrame(frame);
+        };
+    }, []);
+
+    // On phones the menu scrolls sideways: keep the current section's link in view
+    useEffect(() => {
+        const nav = navRef.current;
+        if (!nav || !activa) return;
+        const link = nav.querySelector(`a[href="#${activa}"]`);
+        const fila = link && link.parentElement;
+        if (!fila || fila.scrollWidth <= fila.clientWidth) return;
+        const left = link.offsetLeft - fila.offsetLeft - (fila.clientWidth - link.offsetWidth) / 2;
+        fila.scrollTo({ left, behavior: 'smooth' });
+    }, [activa]);
+
+    // Ease cards in as they scroll into view
+    useEffect(() => {
+        const root = pageRef.current;
+        if (!root) return undefined;
+        const els = Array.from(root.querySelectorAll('[data-reveal]'));
+        const mostrar = (el) => el.setAttribute('data-shown', '');
+        if (!('IntersectionObserver' in window)) { els.forEach(mostrar); return undefined; }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+                if (en.isIntersecting) { mostrar(en.target); io.unobserve(en.target); }
+            });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+        els.forEach((el) => io.observe(el));
+        return () => io.disconnect();
+    }, []);
+
     const { fechas, predicadores, horarios, registro, flyer } = congreso;
 
     return (
-        <Page>
+        <Page ref={pageRef}>
             <TopBar>
                 <Link to="/" aria-label="Ir al inicio">
                     <Logo src="/images/Gerizim2021LOGO_AllWHITE.png" alt="Ebenezer Dallas Gerizim" />
@@ -69,16 +158,18 @@ const Congreso = () => {
                 </HeroInner>
             </Hero>
 
-            <SubNav aria-label="Secciones de la página">
+            <SubNav ref={navRef} aria-label="Secciones de la página">
                 <SubNavInner>
-                    {secciones.map(([id, label]) => <SubNavLink key={id} href={`#${id}`}>{label}</SubNavLink>)}
+                    {secciones.map(([id, label]) => (
+                        <SubNavLink key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined}>{label}</SubNavLink>
+                    ))}
                 </SubNavInner>
             </SubNav>
 
             {/* DETALLES */}
             <Section id="detalles">
                 <Inner>
-                    <SectionHead>
+                    <SectionHead data-reveal>
                         <Kicker>El congreso</Kicker>
                         <H2>Detalles</H2>
                         <Lead>
@@ -92,8 +183,8 @@ const Congreso = () => {
                             <CategoryTitle>Predicadores</CategoryTitle>
                             {predicadores.length ? (
                                 <Speakers>
-                                    {predicadores.map((p) => (
-                                        <Speaker key={p.nombre}>
+                                    {predicadores.map((p, i) => (
+                                        <Speaker key={p.nombre} data-reveal style={{ '--d': `${i * 70}ms` }}>
                                             {p.foto
                                                 ? <SpeakerPhoto src={p.foto} alt={`${p.titulo} ${p.nombre}`} />
                                                 : <SpeakerInitials aria-hidden="true">{p.nombre.split(' ').map((w) => w[0]).slice(0, 2).join('')}</SpeakerInitials>}
@@ -118,15 +209,15 @@ const Congreso = () => {
             {/* HORARIOS */}
             <Section id="horarios" alt>
                 <Inner>
-                    <SectionHead>
+                    <SectionHead data-reveal>
                         <Kicker><FaRegClock aria-hidden="true" /> Horarios</Kicker>
                         <H2>Horarios del congreso</H2>
                         {fechas && <Lead>{fechas.texto} · Hora del centro (Dallas)</Lead>}
                     </SectionHead>
                     {horarios && horarios.length ? (
                         <DayCols>
-                            {horarios.map((d) => (
-                                <Day key={d.dia + d.fecha}>
+                            {horarios.map((d, i) => (
+                                <Day key={d.dia + d.fecha} data-reveal style={{ '--d': `${i * 70}ms` }}>
                                     <DayName>{d.dia}</DayName>
                                     <DayDate>{d.fecha}</DayDate>
                                     {d.sesiones.map((x) => (
@@ -147,7 +238,7 @@ const Congreso = () => {
             {/* HOSPEDAJE */}
             <Section id="hospedaje">
                 <Inner>
-                    <SectionHead>
+                    <SectionHead data-reveal>
                         <Kicker><FaHotel aria-hidden="true" /> Hospedaje</Kicker>
                         <H2>Dónde quedarte</H2>
                         <Lead>
@@ -156,8 +247,8 @@ const Congreso = () => {
                         </Lead>
                     </SectionHead>
                     <Grid>
-                        {hoteles.map((h) => (
-                            <Card key={h.nombre}>
+                        {hoteles.map((h, i) => (
+                            <Card key={h.nombre} data-reveal style={{ '--d': `${i * 70}ms` }}>
                                 <CardTitle>{h.nombre}</CardTitle>
                                 <CardMeta>{h.direccion}</CardMeta>
                                 {h.nota && <CardText>{h.nota}</CardText>}
@@ -175,14 +266,14 @@ const Congreso = () => {
             {/* COMIDA */}
             <Section id="comida" alt>
                 <Inner>
-                    <SectionHead>
+                    <SectionHead data-reveal>
                         <Kicker><FaUtensils aria-hidden="true" /> Dónde comer</Kicker>
                         <H2>Restaurantes</H2>
                         <Lead>Algunas opciones cerca de la iglesia y algunos clásicos de Texas que vale la pena probar.</Lead>
                     </SectionHead>
                     <Grid cols={3}>
-                        {restaurantes.map((c) => (
-                            <Category key={c.categoria}>
+                        {restaurantes.map((c, i) => (
+                            <Category key={c.categoria} data-reveal style={{ '--d': `${i * 70}ms` }}>
                                 <CategoryTitle>{c.categoria}</CategoryTitle>
                                 {c.lugares.map((r) => (
                                     <a key={r.nombre} href={mapa(`${r.nombre} ${r.zona.split('(')[0]} TX`)} {...ext}>
@@ -200,14 +291,14 @@ const Congreso = () => {
             {/* QUÉ VISITAR */}
             <Section id="visitar">
                 <Inner>
-                    <SectionHead>
+                    <SectionHead data-reveal>
                         <Kicker><FaCamera aria-hidden="true" /> Qué visitar</Kicker>
                         <H2>Conoce Dallas–Fort Worth</H2>
                         <Lead>Si te quedas unos días más, aquí hay lugares que vale la pena conocer. Tiempos aproximados en auto desde la iglesia.</Lead>
                     </SectionHead>
                     <Grid>
-                        {atracciones.map((a) => (
-                            <Card key={a.nombre}>
+                        {atracciones.map((a, i) => (
+                            <Card key={a.nombre} data-reveal style={{ '--d': `${i * 70}ms` }}>
                                 <CardMeta>{a.zona}</CardMeta>
                                 <CardTitle>{a.nombre}</CardTitle>
                                 <CardText>{a.texto}</CardText>
@@ -223,12 +314,12 @@ const Congreso = () => {
             {/* CÓMO LLEGAR */}
             <Section id="llegar" alt>
                 <Inner>
-                    <SectionHead>
+                    <SectionHead data-reveal>
                         <Kicker><FaPlane aria-hidden="true" /> Cómo llegar</Kicker>
                         <H2>Aeropuertos y transporte</H2>
                     </SectionHead>
                     <Grid cols={3}>
-                        <Card>
+                        <Card data-reveal style={{ '--d': '0ms' }}>
                             <IconBadge><FaPlane aria-hidden="true" /></IconBadge>
                             <CardTitle>Aeropuerto DFW</CardTitle>
                             <CardMeta>Dallas/Fort Worth International · ~30 min en auto</CardMeta>
@@ -238,7 +329,7 @@ const Congreso = () => {
                                 <TextLink href={ruta('DFW International Airport')} {...ext}>Ruta a la iglesia</TextLink>
                             </CardLinks>
                         </Card>
-                        <Card>
+                        <Card data-reveal style={{ '--d': '70ms' }}>
                             <IconBadge><FaPlane aria-hidden="true" /></IconBadge>
                             <CardTitle>Dallas Love Field</CardTitle>
                             <CardMeta>Aeropuerto doméstico · ~25 min en auto</CardMeta>
@@ -248,7 +339,7 @@ const Congreso = () => {
                                 <TextLink href={ruta('Dallas Love Field Airport')} {...ext}>Ruta a la iglesia</TextLink>
                             </CardLinks>
                         </Card>
-                        <Card>
+                        <Card data-reveal style={{ '--d': '140ms' }}>
                             <IconBadge><FaTrain aria-hidden="true" /></IconBadge>
                             <CardTitle>Tren DART desde DFW</CardTitle>
                             <CardMeta>Línea Silver · ~48 min</CardMeta>
@@ -261,7 +352,7 @@ const Congreso = () => {
                             </CardLinks>
                         </Card>
                     </Grid>
-                    <Callout>
+                    <Callout data-reveal>
                         <FaCar aria-hidden="true" />
                         <div>
                             <strong>La sede:</strong> {congreso.sede.nombre}, {IGLESIA}.{' '}
@@ -276,12 +367,12 @@ const Congreso = () => {
             {/* CONSEJOS */}
             <Section id="consejos">
                 <Inner>
-                    <SectionHead>
+                    <SectionHead data-reveal>
                         <Kicker><FaInfoCircle aria-hidden="true" /> Consejos</Kicker>
                         <H2>Bueno saber antes de venir</H2>
                     </SectionHead>
                     <TipGrid cols={2}>
-                        <Tip>
+                        <Tip data-reveal style={{ '--d': '0ms' }}>
                             <FaThermometerHalf aria-hidden="true" />
                             <strong>Clima en enero</strong>
                             <span>
@@ -289,7 +380,7 @@ const Congreso = () => {
                                 A veces hay heladas, así que trae abrigo.
                             </span>
                         </Tip>
-                        <Tip>
+                        <Tip data-reveal style={{ '--d': '70ms' }}>
                             <FaCar aria-hidden="true" />
                             <strong>Transporte</strong>
                             <span>Dallas es una ciudad grande y extendida. Lo más práctico es auto rentado, Uber o Lyft.</span>

@@ -22,7 +22,7 @@ export const congreso = {
     lema: '',
 
     // Desde y hasta cuándo se muestra la página (AAAA-MM-DD, ambos días incluidos)
-    mostrar: { desde: '2026-11-30', hasta: '2027-01-31' },
+    mostrar: { desde: '2026-11-30', hasta: '2027-01-24' },
 
     // Fechas del congreso (déjalo en null si aún no están confirmadas)
     fechas: { texto: '21 al 24 de enero, 2027' },
