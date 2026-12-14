@@ -109,7 +109,7 @@ export const Img = styled.img`
 export const MoreList = styled.div`
     margin-top: 40px;
     padding-top: 24px;
-    border-top: 1px solid rgba(20, 35, 60, 0.12);
+    border-top: 1px solid rgba(245, 241, 234, 0.16);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -128,7 +128,7 @@ export const MoreItem = styled.div`
     margin: 0 -10px;
     border-radius: 12px;
     text-decoration: none;
-    color: ${({ theme }) => theme.colors.ink};
+    color: rgba(245, 241, 234, 0.78);
     font-size: 16px;
     transition: background 0.2s ease-in-out;
 
@@ -138,7 +138,7 @@ export const MoreItem = styled.div`
         object-fit: cover;
         border-radius: 8px;
         flex-shrink: 0;
-        box-shadow: 0 8px 20px rgba(14, 26, 46, 0.18);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
     div {
@@ -148,7 +148,7 @@ export const MoreItem = styled.div`
     }
 
     strong {
-        color: ${({ theme }) => theme.colors.navy};
+        color: ${({ theme }) => theme.colors.cream};
         font-size: 18px;
     }
 
@@ -156,11 +156,11 @@ export const MoreItem = styled.div`
         font-style: normal;
         font-weight: 700;
         font-size: 14px;
-        color: ${({ theme }) => theme.colors.brassDark};
+        color: ${({ theme }) => theme.colors.brassLight};
         margin-top: 4px;
     }
 
-    &:hover { background: rgba(184, 148, 86, 0.1); }
+    &:hover { background: rgba(245, 241, 234, 0.06); }
 `;
 
 export const EmptyWrap = styled.div`

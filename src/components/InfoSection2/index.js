@@ -51,9 +51,9 @@ export const proximosEventos = (lista = eventos, hoy = new Date()) => {
 
 // Links to pages on this site ('/congreso') stay in the same tab; others open a new one
 const BotonInfo = ({ href, children }) => (href.startsWith('/')
-    ? <ButtonLink to={href}>{children}</ButtonLink>
+    ? <ButtonLink to={href} primary="true" dark="true">{children}</ButtonLink>
     : (
-        <ButtonLink as="a" href={href} target="_blank" rel="noopener noreferrer">
+        <ButtonLink as="a" href={href} target="_blank" rel="noopener noreferrer" primary="true" dark="true">
             {children}
         </ButtonLink>
     ));
@@ -63,11 +63,11 @@ const EventSection = ({ id }) => {
 
     if (proximos.length === 0) {
         return (
-            <InfoContainer lightBg id={id}>
+            <InfoContainer id={id}>
                 <EmptyWrap>
-                    <TopLine>Eventos</TopLine>
-                    <Heading>Próximos eventos</Heading>
-                    <Subtitle darkText>
+                    <TopLine lightText>Eventos</TopLine>
+                    <Heading lightText>Próximos eventos</Heading>
+                    <Subtitle>
                         Muy pronto anunciaremos nuestro próximo evento. Síguenos en
                         Facebook para enterarte primero.
                     </Subtitle>
@@ -82,7 +82,7 @@ const EventSection = ({ id }) => {
     const mes = MESES[ini.getMonth()];
 
     return (
-        <InfoContainer lightBg id={id}>
+        <InfoContainer id={id}>
             <InfoWrapper>
                 <InfoRow>
                     <Column1>
@@ -92,9 +92,9 @@ const EventSection = ({ id }) => {
                     </Column1>
                     <Column2>
                         <TextWrapper>
-                            <TopLine>{`${mes} ${ini.getFullYear()}`}</TopLine>
-                            <Heading>{ev.titulo}</Heading>
-                            <Subtitle darkText>
+                            <TopLine lightText>{`${mes} ${ini.getFullYear()}`}</TopLine>
+                            <Heading lightText>{ev.titulo}</Heading>
+                            <Subtitle>
                                 {rango(ev)}{ev.hora ? ` | ${ev.hora}` : ''}
                                 {ev.detalle && (<><br />{ev.detalle}</>)}
                             </Subtitle>
@@ -103,7 +103,7 @@ const EventSection = ({ id }) => {
                             </BtnWrap>
                             {resto.length > 0 && (
                                 <MoreList>
-                                    <TopLine as="h3">También próximamente</TopLine>
+                                    <TopLine lightText as="h3">También próximamente</TopLine>
                                     {resto.slice(0, 3).map((e) => (
                                         <MoreItem
                                             key={e.titulo + e.fecha}
