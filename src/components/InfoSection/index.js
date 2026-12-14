@@ -1,84 +1,78 @@
 import React from 'react';
-import {FaFacebook, FaInstagram} from 'react-icons/fa';
-import { 
-    InfoContainer, 
-    InfoWrapper, 
-    InfoRow, 
-    Column1, 
-    Column2, 
-    TextWrapper, 
-    TopLine, 
-    TopLine2,
-    Heading, 
-    Heading2,
-    Subtitle, 
-    BtnWrap,
-    ImgWrap,
-    LogoWrapper,
-    Img,
-    Img2,
-    SocialIconLink
+import { FaFacebookF, FaInstagram } from 'react-icons/fa';
+import {
+    Section,
+    Inner,
+    PhotoWrap,
+    PhotoFrame,
+    PhotoCard,
+    PhotoGlow,
+    Photo,
+    PhotoFade,
+    Lema,
+    Text,
+    Eyebrow,
+    Title,
+    Divider,
+    Pastores,
+    Pastor,
+    Rol,
+    Nombre,
+    Redes,
+    RedLink,
+    Ctas,
+    CtaPrimary,
+    CtaGhost,
 } from './InfoElement';
 
-const InfoSection = ({
-    lightBg, 
-    id, 
-    imgStart, 
-    topLine, 
-    topLine2,
-    lightText, 
-    headline,
-    headline2, 
-    darkText, 
-    description, 
-    description2,
-    img, 
-    alt,
-    img2,
-    alt2,
-}) => {
-    return (
-        <>
-            <InfoContainer lightBg={lightBg} id={id}>
-                <InfoWrapper>
-                    <InfoRow imgStart={imgStart}>
-                        <Column1>
-                            <TextWrapper>
-                            <LogoWrapper>
-                                <Img2 src={img2} alt={alt2}/>
-                            </LogoWrapper>
-                            <Subtitle darkText={darkText}>{description}</Subtitle>
-                            <hr />
-                            <br />
-                                <Heading lightText={lightText}>{headline} <SocialIconLink to="//facebook.com/ebenezer.gerizim" target="_blank" aria-label="Facebook">
-                                        <FaFacebook />
-                                    </SocialIconLink>
-                                    <SocialIconLink to="//instagram.com/apostolraulmartinez?igsh=YTAzM3RuZnJ6NXA2" target="_blank" aria-label="Instagram">
-                                        <FaInstagram />
-                                    </SocialIconLink></Heading>
-                                    <TopLine>{topLine}</TopLine>
-                                <Heading2 lightText={lightText}>{headline2} <SocialIconLink to="//facebook.com/rebeca.garcia.16718" target="_blank" aria-label="Facebook">
-                                        <FaFacebook />
-                                    </SocialIconLink>
-                                    <SocialIconLink to="//instagram.com/gnrebe?igsh=and3N2NhazJneWxj" target="_blank" aria-label="Instagram">
-                                        <FaInstagram />
-                                    </SocialIconLink></Heading2>
-                                    <TopLine2>{topLine2}</TopLine2>
-                                <BtnWrap>
-                                </BtnWrap>
-                            </TextWrapper>
-                        </Column1>
-                        <Column2>
-                            <ImgWrap>
-                                <Img src={img} alt={alt}/>
-                            </ImgWrap>
-                            <TopLine>{description2}</TopLine>
-                        </Column2>
-                    </InfoRow>
-                </InfoWrapper>
-            </InfoContainer>
-        </>
-    )
-}
+const InfoSection = ({ id, eyebrow, titulo, lema, img, alt, pastores = [] }) => (
+    <Section id={id} aria-labelledby={`${id}-titulo`}>
+        <Inner>
+            <PhotoWrap>
+                <PhotoFrame aria-hidden="true" />
+                <PhotoCard>
+                    <PhotoGlow aria-hidden="true" />
+                    <Photo src={img} alt={alt} loading="lazy" />
+                    <PhotoFade aria-hidden="true" />
+                    {lema && <Lema>{lema}</Lema>}
+                </PhotoCard>
+            </PhotoWrap>
 
-export default InfoSection
+            <Text>
+                <Eyebrow>{eyebrow}</Eyebrow>
+                <Title id={`${id}-titulo`}>{titulo}</Title>
+                <Divider />
+                <Pastores>
+                    {pastores.map((p) => (
+                        <Pastor key={p.nombre}>
+                            <div>
+                                <Rol>{p.rol}</Rol>
+                                <Nombre>{p.nombre}</Nombre>
+                            </div>
+                            <Redes>
+                                {p.facebook && (
+                                    <RedLink href={p.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook de ${p.nombre}`}>
+                                        <FaFacebookF />
+                                    </RedLink>
+                                )}
+                                {p.instagram && (
+                                    <RedLink href={p.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram de ${p.nombre}`}>
+                                        <FaInstagram />
+                                    </RedLink>
+                                )}
+                            </Redes>
+                        </Pastor>
+                    ))}
+                </Pastores>
+                <Ctas>
+                    <CtaPrimary to="visita" href="#visita" smooth={true} duration={500} offset={-80}>
+                        Planea tu visita
+                    </CtaPrimary>
+                    <CtaGhost to="/youtube">Ver en vivo</CtaGhost>
+                </Ctas>
+            </Text>
+        </Inner>
+    </Section>
+);
+
+export default InfoSection;
