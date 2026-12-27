@@ -62,7 +62,7 @@ export const ServicesIcon = styled.img`
     margin-bottom: 10px;
 `;
 
-export const ServicesH1 = styled.h1`
+export const ServicesH1 = styled.h2`
     font-size: 2.5rem;
     color: ${({ theme }) => theme.colors.navy};
     margin-bottom: 64px;

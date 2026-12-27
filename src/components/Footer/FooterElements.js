@@ -49,7 +49,7 @@ export const FooterLinkItems = styled.div`
     }
 `;
 
-export const FooterLinkTitle = styled.h1`
+export const FooterLinkTitle = styled.h2`
     font-size: 16px;
     margin-bottom: 16px;
     color: ${({ theme }) => theme.colors.brass};

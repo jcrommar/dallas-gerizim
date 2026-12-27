@@ -80,7 +80,7 @@ const Footer = () => {
                 </FooterLinksContainer>
                 <SocialMedia>
                     <SocialMediaWrap>
-                    <NavLogoImg to='./' onClick={toggleHome} src="/images/Gerizim2021LOGO_AllWHITE.png"></NavLogoImg>
+                    <NavLogoImg to='./' onClick={toggleHome} src="/images/Gerizim2021LOGO_AllWHITE.png" alt="Ebenezer Dallas Gerizim — inicio"></NavLogoImg>
                         <SocialLogo to='./' onClick={toggleHome}>
                             Ebenezer Dallas Gerizim
                         </SocialLogo>

@@ -62,7 +62,7 @@ export const TopLine = styled.p`
     margin-bottom: 16px;
 `;
 
-export const Heading = styled.h1`
+export const Heading = styled.h2`
     margin-bottom: 24px;
     font-size: 38px;
     line-height: 1.1;

@@ -1,5 +1,5 @@
 {
-  "short_name": "Ebenezer Dallas",
+  "short_name": "Gerizim",
   "name": "Ebenezer Dallas Gerizim",
   "icons": [
     {
@@ -21,8 +21,10 @@
       "purpose": "any maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#14233C",
+  "background_color": "#FAF8F4",
+  "description": "Iglesia cristiana hispana en Richardson, TX",
+  "lang": "es"
 }

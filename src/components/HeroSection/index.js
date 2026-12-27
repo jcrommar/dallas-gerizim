@@ -32,6 +32,7 @@ const HeroSection = () => {
                 <VideoBg autoPlay loop muted playsInline preload='auto' poster='/images/hero-poster.jpg' src={Video} type='video/mp4' />
             </HeroBg>
             <HeroContent>
+                <h1 className="sr-only">Iglesia cristiana Ebenezer Dallas Gerizim en Richardson, TX</h1>
             <HeroImg src="/images/Gerizim2021LOGO_AllWHITE.png" alt="Ebenezer Dallas Gerizim" />
                 <HeroCtas>
                     <HeroCtaPrimary to="/youtube" aria-label="Ver servicio en vivo">
@@ -55,7 +56,7 @@ const HeroSection = () => {
                                 <FaSpotify />
                             </SocialIconLink>
                 </SocialIcons>
-                <SpotImg src="/images/spotify-podcast-badge-blk-grn-660x160.png"></SpotImg>
+                <SpotImg src="/images/spotify-podcast-badge-blk-grn-660x160.png" alt="Escúchanos en Spotify" />
                 <HeroBtnWrapper>
                     <Button
                     to="about" 

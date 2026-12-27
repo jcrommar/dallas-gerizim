@@ -134,6 +134,8 @@ const LiveStream = () => {
 
     useEffect(() => {
         activoRef.current = true;
+        const tituloAnterior = document.title;
+        document.title = 'Ver en vivo | Ebenezer Dallas Gerizim';
         window.scrollTo(0, 0);
         revisar();
         const reloj = setInterval(() => setHorario(estadoHorario()), 30 * 1000);
@@ -143,6 +145,7 @@ const LiveStream = () => {
         document.addEventListener('visibilitychange', alVolver);
         return () => {
             activoRef.current = false;
+            document.title = tituloAnterior;
             clearInterval(reloj);
             clearTimeout(timerRef.current);
             document.removeEventListener('visibilitychange', alVolver);

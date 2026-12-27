@@ -14,3 +14,16 @@ h1, h2 {
   font-family: 'DM Serif Display', Georgia, serif;
   font-weight: 400;
 }
+
+/* Visible to search engines and screen readers, hidden on screen */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
