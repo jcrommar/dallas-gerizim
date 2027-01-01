@@ -1,5 +1,6 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import Video from '../../video/Fructificacion.mp4';
+import VideoMovil from '../../video/FructificacionMovil.mp4';
 import { Button } from '../ButtonElement';
 import {FaFacebook, FaInstagram, FaYoutube, FaSpotify, FaPlay} from 'react-icons/fa';
 import { 
@@ -19,8 +20,20 @@ import {
     HeroCtaGhost,
 } from './HeroElements';
 
+// Phones get the vertical video, everything else the wide one
+const QUERY_MOVIL = '(max-width: 768px) and (orientation: portrait)';
+const esMovil = () => typeof window !== 'undefined' && window.matchMedia(QUERY_MOVIL).matches;
+
 const HeroSection = () => {
     const [hover, setHover] = useState(false)
+    const [movil, setMovil] = useState(esMovil)
+
+    useEffect(() => {
+        const mq = window.matchMedia(QUERY_MOVIL);
+        const cambio = () => setMovil(mq.matches);
+        if (mq.addEventListener) mq.addEventListener('change', cambio); else mq.addListener(cambio);
+        return () => { if (mq.removeEventListener) mq.removeEventListener('change', cambio); else mq.removeListener(cambio); };
+    }, []);
 
     const onHover = () => {
         setHover(!hover)
@@ -29,7 +42,7 @@ const HeroSection = () => {
     return (
         <HeroContainer>
             <HeroBg>
-                <VideoBg autoPlay loop muted playsInline preload='auto' poster='/images/hero-poster.jpg' src={Video} type='video/mp4' />
+                <VideoBg key={movil ? 'movil' : 'escritorio'} autoPlay loop muted playsInline preload='auto' poster={movil ? '/images/hero-poster-movil.jpg' : '/images/hero-poster.jpg'} src={movil ? VideoMovil : Video} type='video/mp4' />
             </HeroBg>
             <HeroContent>
                 <h1 className="sr-only">Iglesia cristiana Ebenezer Dallas Gerizim en Richardson, TX</h1>

@@ -27,7 +27,12 @@ import {
     CtaGhost,
 } from './InfoElement';
 
-const InfoSection = ({ id, eyebrow, titulo, lema, img, alt, verso, cita, pastores = [] }) => (
+const hoyDallas = () =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+
+const InfoSection = ({ id, eyebrow, titulo, tituloTemporada, lema, img, alt, verso, cita, pastores = [] }) => {
+    const encabezado = tituloTemporada && hoyDallas() <= tituloTemporada.hasta ? tituloTemporada.texto : titulo;
+    return (
     <Section id={id} aria-labelledby={`${id}-titulo`}>
         <Inner>
             <PhotoWrap>
@@ -42,7 +47,7 @@ const InfoSection = ({ id, eyebrow, titulo, lema, img, alt, verso, cita, pastore
 
             <Text>
                 <Eyebrow>{eyebrow}</Eyebrow>
-                <Title id={`${id}-titulo`}>{titulo}</Title>
+                <Title id={`${id}-titulo`}>{encabezado}</Title>
                 {verso && (
                     <Verso>
                         <p>«{verso}»</p>
@@ -81,6 +86,7 @@ const InfoSection = ({ id, eyebrow, titulo, lema, img, alt, verso, cita, pastore
             </Text>
         </Inner>
     </Section>
-);
+    );
+};
 
 export default InfoSection;
