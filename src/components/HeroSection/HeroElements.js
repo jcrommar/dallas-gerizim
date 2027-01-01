@@ -175,3 +175,66 @@ export const HeroCtaGhost = styled(LinkS)`
         color: ${({ theme }) => theme.colors.navy};
     }
 `;
+
+// Congreso button: gold light sweeps across, a pulsing dot, and the text alternates with the dates
+export const HeroCtaCongreso = styled(LinkR)`
+    ${ctaBase}
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    min-width: 188px;
+    background: rgba(20, 35, 60, 0.35);
+    color: ${({ theme }) => theme.colors.cream};
+    border: 1px solid ${({ theme }) => theme.colors.brassLight};
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255, 236, 190, 0.55), transparent);
+        animation: congresoSweep 3s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes congresoSweep {
+        0% { left: -60%; }
+        55%, 100% { left: 130%; }
+    }
+
+    &:hover {
+        background: ${({ theme }) => theme.colors.cream};
+        color: ${({ theme }) => theme.colors.navy};
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::after { display: none; }
+    }
+`;
+
+export const CongresoDot = styled.span`
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #F0CF7A;
+    animation: congresoPing 1.6s ease-out infinite;
+
+    @keyframes congresoPing {
+        0% { box-shadow: 0 0 0 0 rgba(240, 207, 122, 0.7); }
+        100% { box-shadow: 0 0 0 9px rgba(240, 207, 122, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+`;
+
+export const CongresoTexto = styled.span`
+    display: inline-block;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    opacity: ${({ $fuera }) => ($fuera ? 0 : 1)};
+    transform: translateY(${({ $fuera }) => ($fuera ? '-6px' : '0')});
+`;

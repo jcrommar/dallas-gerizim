@@ -1,7 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import Video from '../../video/Fructificacion.mp4';
 import VideoMovil from '../../video/FructificacionMovil.mp4';
-import { Link as LinkR } from 'react-router-dom';
 import { congresoVisible } from '../../data/congreso';
 import { Button } from '../ButtonElement';
 import {FaFacebook, FaInstagram, FaYoutube, FaSpotify, FaPlay} from 'react-icons/fa';
@@ -20,6 +19,9 @@ import {
     HeroCtas,
     HeroCtaPrimary,
     HeroCtaGhost,
+    HeroCtaCongreso,
+    CongresoDot,
+    CongresoTexto,
 } from './HeroElements';
 
 // Phones get the vertical video, everything else the wide one
@@ -29,6 +31,20 @@ const esMovil = () => typeof window !== 'undefined' && window.matchMedia(QUERY_M
 const HeroSection = () => {
     const [hover, setHover] = useState(false)
     const [movil, setMovil] = useState(esMovil)
+
+    // Congreso button text alternates between the name and the dates
+    const TEXTOS_CONGRESO = ['Congreso 2027', '21–24 de enero'];
+    const [textoIdx, setTextoIdx] = useState(0);
+    const [textoFuera, setTextoFuera] = useState(false);
+    useEffect(() => {
+        if (!congresoVisible() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+        let salida;
+        const intervalo = setInterval(() => {
+            setTextoFuera(true);
+            salida = setTimeout(() => { setTextoIdx((i) => (i + 1) % 2); setTextoFuera(false); }, 350);
+        }, 2800);
+        return () => { clearInterval(intervalo); clearTimeout(salida); };
+    }, []);
 
     useEffect(() => {
         const mq = window.matchMedia(QUERY_MOVIL);
@@ -55,9 +71,10 @@ const HeroSection = () => {
                     </HeroCtaPrimary>
                     {/* While the Congreso page is shown, this button goes there; afterwards it is "Planea tu visita" again */}
                     {congresoVisible() ? (
-                        <HeroCtaGhost as={LinkR} to="/congreso">
-                            Congreso 2027
-                        </HeroCtaGhost>
+                        <HeroCtaCongreso to="/congreso" aria-label="Congreso de la Palabra 2027, 21 al 24 de enero">
+                            <CongresoDot aria-hidden="true" />
+                            <CongresoTexto $fuera={textoFuera} aria-hidden="true">{TEXTOS_CONGRESO[textoIdx]}</CongresoTexto>
+                        </HeroCtaCongreso>
                     ) : (
                         <HeroCtaGhost to="visita" href="#visita" smooth={true} duration={500} offset={-80}>
                             Planea tu visita
