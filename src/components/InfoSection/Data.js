@@ -3,7 +3,9 @@ export const homeObjOne = {
     eyebrow: 'Nuestros pastores',
     titulo: 'Bienvenidos a casa Gerizim',
     lema: 'Año de la Fructificación · 2027',
-    img: '/images/ApostolPastora.webp',
+    img: '/images/Pastores2027.webp',
+    verso: 'Yo soy la vid, vosotros los pámpanos; el que permanece en mí, y yo en él, éste lleva mucho fruto; porque separados de mí nada podéis hacer.',
+    cita: 'Juan 15:5',
     alt: 'Apóstol Raúl Martínez y Pastora Rebeca García',
     pastores: [
         {

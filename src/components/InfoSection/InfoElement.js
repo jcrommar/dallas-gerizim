@@ -88,9 +88,9 @@ export const PhotoGlow = styled.div`
 
 export const Photo = styled.img`
     position: absolute;
-    left: -7.8%;
-    top: 6.4%;
-    width: 115.7%;
+    left: 2%;
+    top: 5%;
+    width: 100%;
     height: auto;
 `;
 
@@ -159,6 +159,36 @@ export const Title = styled.h2`
     @media screen and (max-width: 480px) {
         font-size: 40px;
     }
+`;
+
+export const Verso = styled.blockquote`
+    margin: 24px 0 0;
+    padding: 0 0 0 20px;
+    border-left: 2px solid ${({ theme }) => theme.colors.brass};
+
+    p {
+        margin: 0;
+        font-family: ${({ theme }) => theme.fonts.heading};
+        font-style: italic;
+        font-size: 20px;
+        line-height: 1.5;
+        color: ${({ theme }) => theme.colors.ink};
+
+        @media screen and (max-width: 480px) {
+            font-size: 18px;
+        }
+    }
+`;
+
+export const Cita = styled.cite`
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.colors.brassDark};
 `;
 
 export const Divider = styled.div`

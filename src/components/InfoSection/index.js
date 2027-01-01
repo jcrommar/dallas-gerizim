@@ -14,6 +14,8 @@ import {
     Eyebrow,
     Title,
     Divider,
+    Verso,
+    Cita,
     Pastores,
     Pastor,
     Rol,
@@ -25,7 +27,7 @@ import {
     CtaGhost,
 } from './InfoElement';
 
-const InfoSection = ({ id, eyebrow, titulo, lema, img, alt, pastores = [] }) => (
+const InfoSection = ({ id, eyebrow, titulo, lema, img, alt, verso, cita, pastores = [] }) => (
     <Section id={id} aria-labelledby={`${id}-titulo`}>
         <Inner>
             <PhotoWrap>
@@ -41,6 +43,12 @@ const InfoSection = ({ id, eyebrow, titulo, lema, img, alt, pastores = [] }) => 
             <Text>
                 <Eyebrow>{eyebrow}</Eyebrow>
                 <Title id={`${id}-titulo`}>{titulo}</Title>
+                {verso && (
+                    <Verso>
+                        <p>«{verso}»</p>
+                        {cita && <Cita>{cita}</Cita>}
+                    </Verso>
+                )}
                 <Divider />
                 <Pastores>
                     {pastores.map((p) => (
