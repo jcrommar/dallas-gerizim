@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import Video from '../../video/Deleite.mp4';
+import Video from '../../video/Fructificacion.mp4';
 import { Button } from '../ButtonElement';
 import {FaFacebook, FaInstagram, FaYoutube, FaSpotify, FaPlay} from 'react-icons/fa';
 import { 

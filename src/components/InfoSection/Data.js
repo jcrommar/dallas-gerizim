@@ -2,7 +2,7 @@ export const homeObjOne = {
     id: 'about',
     eyebrow: 'Nuestros pastores',
     titulo: 'Bienvenidos a casa Gerizim',
-    lema: 'Año del Deleite · 2026',
+    lema: 'Año de la Fructificación · 2027',
     img: '/images/ApostolPastora.webp',
     alt: 'Apóstol Raúl Martínez y Pastora Rebeca García',
     pastores: [
