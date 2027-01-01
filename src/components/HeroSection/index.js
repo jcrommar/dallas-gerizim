@@ -1,6 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import Video from '../../video/Fructificacion.mp4';
 import VideoMovil from '../../video/FructificacionMovil.mp4';
+import { Link as LinkR } from 'react-router-dom';
+import { congresoVisible } from '../../data/congreso';
 import { Button } from '../ButtonElement';
 import {FaFacebook, FaInstagram, FaYoutube, FaSpotify, FaPlay} from 'react-icons/fa';
 import { 
@@ -51,9 +53,16 @@ const HeroSection = () => {
                     <HeroCtaPrimary to="/youtube" aria-label="Ver servicio en vivo">
                         <FaPlay size={12} /> Ver en vivo
                     </HeroCtaPrimary>
-                    <HeroCtaGhost to="visita" href="#visita" smooth={true} duration={500} offset={-80}>
-                        Planea tu visita
-                    </HeroCtaGhost>
+                    {/* While the Congreso page is shown, this button goes there; afterwards it is "Planea tu visita" again */}
+                    {congresoVisible() ? (
+                        <HeroCtaGhost as={LinkR} to="/congreso">
+                            Congreso 2027
+                        </HeroCtaGhost>
+                    ) : (
+                        <HeroCtaGhost to="visita" href="#visita" smooth={true} duration={500} offset={-80}>
+                            Planea tu visita
+                        </HeroCtaGhost>
+                    )}
                 </HeroCtas>
                 <SocialIcons>
                             <SocialIconLink to="//facebook.com/EbenezerDallasGerizim" target="_blank" aria-label="Facebook">
