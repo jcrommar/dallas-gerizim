@@ -1,21 +1,22 @@
 {
   "files": {
     "main.css": "/static/css/main.e04e8bf4.chunk.css",
-    "main.js": "/static/js/main.b4a0a8b0.chunk.js",
-    "main.js.map": "/static/js/main.b4a0a8b0.chunk.js.map",
+    "main.js": "/static/js/main.e218e328.chunk.js",
+    "main.js.map": "/static/js/main.e218e328.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.5d1fd924.js",
     "runtime-main.js.map": "/static/js/runtime-main.5d1fd924.js.map",
-    "static/js/2.783cfb6c.chunk.js": "/static/js/2.783cfb6c.chunk.js",
-    "static/js/2.783cfb6c.chunk.js.map": "/static/js/2.783cfb6c.chunk.js.map",
+    "static/js/2.76d34f2d.chunk.js": "/static/js/2.76d34f2d.chunk.js",
+    "static/js/2.76d34f2d.chunk.js.map": "/static/js/2.76d34f2d.chunk.js.map",
     "index.html": "/index.html",
     "static/css/main.e04e8bf4.chunk.css.map": "/static/css/main.e04e8bf4.chunk.css.map",
-    "static/js/2.783cfb6c.chunk.js.LICENSE.txt": "/static/js/2.783cfb6c.chunk.js.LICENSE.txt",
-    "static/media/Fructificacion.1f6252dd.mp4": "/static/media/Fructificacion.1f6252dd.mp4"
+    "static/js/2.76d34f2d.chunk.js.LICENSE.txt": "/static/js/2.76d34f2d.chunk.js.LICENSE.txt",
+    "static/media/Fructificacion.ad626d7d.mp4": "/static/media/Fructificacion.ad626d7d.mp4",
+    "static/media/FructificacionMovil.3ef446c0.mp4": "/static/media/FructificacionMovil.3ef446c0.mp4"
   },
   "entrypoints": [
     "static/js/runtime-main.5d1fd924.js",
-    "static/js/2.783cfb6c.chunk.js",
+    "static/js/2.76d34f2d.chunk.js",
     "static/css/main.e04e8bf4.chunk.css",
-    "static/js/main.b4a0a8b0.chunk.js"
+    "static/js/main.e218e328.chunk.js"
   ]
 }
